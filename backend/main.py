@@ -23,9 +23,16 @@ FRONTEND_DIR = Path(__file__).resolve().parent.parent / "frontend"
 state: dict[str, Any] = {"paket": None}
 
 
+def get_paket() -> dict[str, Any]:
+    """Pastikan model dimuat baik saat startup lokal maupun cold-start serverless."""
+    if state["paket"] is None:
+        state["paket"] = muat_paket_model(DEFAULT_MODEL_PATH)
+    return state["paket"]
+
+
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
-    state["paket"] = muat_paket_model(DEFAULT_MODEL_PATH)
+    get_paket()
     yield
     state["paket"] = None
 
@@ -49,21 +56,22 @@ class PrediksiRequest(BaseModel):
 
 @app.get("/api/health", tags=["Sistem"])
 def health_check() -> dict[str, Any]:
+    paket = get_paket()
     return {
         "status": "ok",
-        "model_loaded": state["paket"] is not None,
+        "model_loaded": paket is not None,
     }
 
 
 @app.get("/api/model-info", tags=["Model"])
 def get_model_info() -> dict[str, Any]:
-    return ringkasan_model(state["paket"])
+    return ringkasan_model(get_paket())
 
 
 @app.post("/api/predict", tags=["Prediksi"])
 def predict(payload: PrediksiRequest) -> dict[str, Any]:
     return prediksi_grade(
-        state["paket"],
+        get_paket(),
         berat=payload.berat,
         panjang=payload.panjang,
         lingkar=payload.lingkar,
