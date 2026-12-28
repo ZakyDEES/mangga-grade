@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Harumanis Grade — Penentuan Grade Mangga AI</title>
+  <meta name="description" content="Aplikasi web untuk menentukan grade kualitas (A, B, C) mangga Harumanis berdasarkan berat, panjang, dan lingkar buah." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+
+  <div class="container">
+    <header class="site-header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="28" height="28" fill="none">
+            <path d="M21 10C21 6.5 23.8 4 27 4" stroke="#1b5e20" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M22.5 9.2C26.5 6.8 30.8 8 32 10.2C28.8 12.2 24.5 11.4 22.5 9.2Z" fill="#43a047"/>
+            <path d="M20.5 11C13.8 11 9.5 16.5 10.4 23.2C11.2 29.4 15.8 34.8 21.8 34.8C27.2 34.8 31 29.8 30.4 22.8C29.8 15.8 26.2 11 20.5 11Z" fill="url(#mangoGrad)"/>
+            <path d="M15.2 17.5C13.6 20 13.5 23.2 14.3 25.5" stroke="rgba(255,255,255,0.65)" stroke-width="2.2" stroke-linecap="round"/>
+            <defs>
+              <linearGradient id="mangoGrad" x1="12" y1="12" x2="29" y2="34" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#ffd54f"/>
+                <stop offset="0.55" stop-color="#f9a825"/>
+                <stop offset="1" stop-color="#2e7d32"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div>
+          <h1>Harumanis Grade</h1>
+          <p class="subtitle">Penentuan grade kualitas mangga Harumanis berbasis kecerdasan buatan</p>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-grid">
+      <!-- Panel Kiri: Form Input -->
+      <section class="card card-input" aria-labelledby="form-heading">
+        <div class="card-head">
+          <h2 id="form-heading">Ukuran Fisik Mangga</h2>
+          <p class="card-desc">Masukkan tiga ukuran buah, lalu tekan tombol untuk menilai kualitasnya.</p>
+        </div>
+
+        <form id="predict-form" novalidate>
+          <div class="field-group">
+            <label for="berat">
+              <span>Berat Buah</span>
+              <span class="unit-badge">gram (g)</span>
+            </label>
+            <input
+              type="number"
+              id="berat"
+              name="berat"
+              step="any"
+              min="0"
+              inputmode="decimal"
+              placeholder="Contoh: 450"
+              required
+            />
+            <span class="field-hint" id="hint-berat">Batas wajar: 50–1500 g · timbangan dapur</span>
+          </div>
+
+          <div class="field-group">
+            <label for="panjang">
+              <span>Panjang Buah</span>
+              <span class="unit-badge">cm</span>
+            </label>
+            <input
+              type="number"
+              id="panjang"
+              name="panjang"
+              step="any"
+              min="0"
+              inputmode="decimal"
+              placeholder="Contoh: 13.5"
+              required
+            />
+            <span class="field-hint" id="hint-panjang">Batas wajar: 3–30 cm · dari pangkal ke ujung</span>
+          </div>
+
+          <div class="field-group">
+            <label for="lingkar">
+              <span>Lingkar Buah</span>
+              <span class="unit-badge">cm</span>
+            </label>
+            <input
+              type="number"
+              id="lingkar"
+              name="lingkar"
+              step="any"
+              min="0"
+              inputmode="decimal"
+              placeholder="Contoh: 26"
+              required
+            />
+            <span class="field-hint" id="hint-lingkar">Batas wajar: 5–60 cm · lingkar bagian tengah</span>
+          </div>
+
+          <div class="actions">
+            <button type="submit" id="btn-submit" class="btn-primary">
+              <span class="btn-label">Cek Grade</span>
+              <span class="btn-spinner" aria-hidden="true"></span>
+            </button>
+            <button type="button" id="btn-reset" class="btn-ghost">Reset</button>
+          </div>
+        </form>
+
+        <details class="measure-guide">
+          <summary>Panduan singkat cara mengukur</summary>
+          <div class="guide-body">
+            <svg class="guide-svg" viewBox="0 0 210 110" role="img" aria-label="Ilustrasi cara mengukur panjang dan lingkar mangga">
+              <!-- Bentuk mangga -->
+              <path d="M55 56 C55 30, 108 18, 152 38 C176 49, 178 72, 152 80 C110 92, 55 82, 55 56 Z" fill="#fff3c4" stroke="#2e7d32" stroke-width="2"/>
+              <path d="M55 56 C48 54, 43 49, 41 43" stroke="#1b5e20" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+              <!-- Garis panjang -->
+              <line x1="55" y1="15" x2="171" y2="15" stroke="#1b5e20" stroke-width="1.6" stroke-dasharray="3 3"/>
+              <line x1="55" y1="10" x2="55" y2="20" stroke="#1b5e20" stroke-width="1.6"/>
+              <line x1="171" y1="10" x2="171" y2="20" stroke="#1b5e20" stroke-width="1.6"/>
+              <text x="113" y="11" text-anchor="middle" font-size="10" font-weight="600" fill="#1b5e20">Panjang (pangkal → ujung)</text>
+              <!-- Garis lingkar tengah -->
+              <ellipse cx="114" cy="57" rx="10" ry="27.5" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="4 3"/>
+              <text x="114" y="102" text-anchor="middle" font-size="10" font-weight="600" fill="#b45309">Lingkar tengah</text>
+            </svg>
+            <p>Ukur mengikuti posisi seperti ilustrasi di atas agar sesuai dengan cara data pelatihan dikumpulkan.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- Panel Kanan: Hasil Prediksi -->
+      <section class="card card-result" aria-live="polite" aria-labelledby="result-heading">
+        <div class="card-head">
+          <h2 id="result-heading">Hasil Penilaian</h2>
+        </div>
+
+        <!-- State Kosong / Awal -->
+        <div id="state-empty" class="result-empty">
+          <div class="empty-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" width="44" height="44" fill="none">
+              <circle cx="24" cy="24" r="20" stroke="#d4ddd3" stroke-width="2" stroke-dasharray="5 4"/>
+              <path d="M16 24.5L21.5 30L32 18.5" stroke="#8aa18a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <p class="empty-title">Belum ada penilaian</p>
+          <p class="empty-text">Isi berat, panjang, dan lingkar buah mangga di samping, lalu tekan tombol <strong>Cek Grade</strong>.</p>
+          <div class="grade-legend">
+            <span class="legend-chip chip-a"><strong>A</strong> Mutu Terbaik</span>
+            <span class="legend-chip chip-b"><strong>B</strong> Mutu Sedang</span>
+            <span class="legend-chip chip-c"><strong>C</strong> Mutu Standar</span>
+          </div>
+        </div>
+
+        <!-- State Ditolak / Error -->
+        <div id="state-rejected" class="result-alert alert-error hidden">
+          <div class="alert-title">Input Ditolak</div>
+          <ul id="rejected-list" class="alert-list"></ul>
+        </div>
+
+        <!-- State Berhasil (ok / peringatan) -->
+        <div id="state-success" class="result-success hidden">
+          <div id="grade-banner" class="grade-banner">
+            <div class="grade-pill-wrap">
+              <span class="grade-caption">Prediksi Kualitas</span>
+              <div class="grade-main">
+                <span id="grade-letter" class="grade-letter">A</span>
+                <div>
+                  <div id="grade-title" class="grade-title">Grade A</div>
+                  <div id="grade-desc" class="grade-desc">Mutu terbaik</div>
+                </div>
+              </div>
+            </div>
+            <div class="confidence-box">
+              <span id="confidence-badge" class="confidence-badge">Tinggi</span>
+              <span id="confidence-value" class="confidence-value">92%</span>
+              <span id="alt-grade" class="alt-grade">Alternatif: Grade B</span>
+            </div>
+          </div>
+
+          <div id="warning-box" class="result-alert alert-warning hidden">
+            <div class="alert-title">Perhatian</div>
+            <ul id="warning-list" class="alert-list"></ul>
+          </div>
+
+          <div class="proba-section">
+            <h3>Distribusi Probabilitas</h3>
+            <div id="proba-bars" class="proba-bars"></div>
+          </div>
+
+          <details class="derived-details">
+            <summary>Lihat fitur turunan yang dihitung model</summary>
+            <div class="derived-grid">
+              <div class="derived-item">
+                <span class="derived-label">Volume</span>
+                <span id="feat-volume" class="derived-value">-</span>
+                <span class="derived-note">Panjang × Lingkar²</span>
+              </div>
+              <div class="derived-item">
+                <span class="derived-label">Density</span>
+                <span id="feat-density" class="derived-value">-</span>
+                <span class="derived-note">Berat ÷ Volume</span>
+              </div>
+              <div class="derived-item">
+                <span class="derived-label">Rasio L/C</span>
+                <span id="feat-ratio" class="derived-value">-</span>
+                <span class="derived-note">Panjang ÷ Lingkar</span>
+              </div>
+            </div>
+            <p id="evaluated-input" class="evaluated-input"></p>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div id="model-info-bar" class="model-info-bar">
+        <span>Memuat informasi model...</span>
+      </div>
+      <div class="footer-note">
+        Alat bantu grading berbasis ukuran fisik (bukan uji rasa/kematangan akhir).
+        <a href="/docs" target="_blank" rel="noopener noreferrer">Dokumentasi API</a>
+      </div>
+    </footer>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
